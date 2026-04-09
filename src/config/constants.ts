@@ -1,0 +1,39 @@
+export const API_VERSION = 'v1';
+export const API_PREFIX = `api/${API_VERSION}`;
+
+export const PAGINATION = {
+  DEFAULT_PAGE: 1,
+  DEFAULT_LIMIT: 20,
+  MAX_LIMIT: 100,
+} as const;
+
+export enum TodoPriority {
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
+}
+
+export const SORT_FIELDS = ['createdAt', 'updatedAt', 'priority', 'title'] as const;
+export type SortField = (typeof SORT_FIELDS)[number];
+
+export const SORT_ORDERS = ['asc', 'desc'] as const;
+export type SortOrder = (typeof SORT_ORDERS)[number];
+
+export enum ErrorCode {
+  VALIDATION_ERROR = 'VALIDATION_ERROR',
+  BAD_REQUEST = 'BAD_REQUEST',
+  UNAUTHORIZED_ACCESS = 'UNAUTHORIZED_ACCESS',
+  INVALID_CREDENTIALS = 'INVALID_CREDENTIALS',
+  INVALID_TOKEN = 'INVALID_TOKEN',
+  TOKEN_EXPIRED = 'TOKEN_EXPIRED',
+  INVALID_REFRESH_TOKEN = 'INVALID_REFRESH_TOKEN',
+  USER_ALREADY_EXISTS = 'USER_ALREADY_EXISTS',
+  USER_NOT_FOUND = 'USER_NOT_FOUND',
+  INVALID_CURRENT_PASSWORD = 'INVALID_CURRENT_PASSWORD',
+  TODO_NOT_FOUND = 'TODO_NOT_FOUND',
+  NOT_FOUND = 'NOT_FOUND',
+  FORBIDDEN = 'FORBIDDEN',
+  CONFLICT = 'CONFLICT',
+  RATE_LIMIT_EXCEEDED = 'RATE_LIMIT_EXCEEDED',
+  INTERNAL_ERROR = 'INTERNAL_ERROR',
+}
